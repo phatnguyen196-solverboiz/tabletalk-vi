@@ -1,0 +1,5 @@
+__pycache__/
+*.sqlite*
+models/
+.venv/
+.ruff_cache/

@@ -1,0 +1,52 @@
+{
+  "method": "Five Piper-generated guest phrases decoded by Vosk faster than real time. Timings measure compute, excluding microphone, endpointing, network and loudspeaker.",
+  "model_load_s": 1.2,
+  "median_first_phrase_tts_ms": 66.0,
+  "cases": [
+    {
+      "input": "ngày mai",
+      "unrestricted": "may bay",
+      "recognized": "nay",
+      "reply": "Bạn muốn đặt bàn ngày nào?",
+      "asr_compute_ms": 17.1,
+      "planner_ms": 0.56,
+      "first_phrase_tts_ms": 68.4
+    },
+    {
+      "input": "bảy giờ tối",
+      "unrestricted": "bay xe túi",
+      "recognized": "bảy giờ tối",
+      "reply": "Bạn muốn đặt bàn ngày nào?",
+      "asr_compute_ms": 20.9,
+      "planner_ms": 0.25,
+      "first_phrase_tts_ms": 66.0
+    },
+    {
+      "input": "bốn người",
+      "unrestricted": "bốn người",
+      "recognized": "bốn người",
+      "reply": "Bạn muốn đặt bàn ngày nào?",
+      "asr_compute_ms": 18.4,
+      "planner_ms": 0.05,
+      "first_phrase_tts_ms": 62.2
+    },
+    {
+      "input": "đổi sang tám giờ tối",
+      "unrestricted": "đổi sang tánh sờ túi",
+      "recognized": "đổi sang tám giờ tối",
+      "reply": "Bạn muốn đặt bàn ngày nào?",
+      "asr_compute_ms": 32.0,
+      "planner_ms": 0.07,
+      "first_phrase_tts_ms": 67.3
+    },
+    {
+      "input": "xác nhận",
+      "unrestricted": "xích dịch",
+      "recognized": "xác nhận",
+      "reply": "Bạn muốn đặt bàn ngày nào?",
+      "asr_compute_ms": 13.7,
+      "planner_ms": 0.02,
+      "first_phrase_tts_ms": 65.0
+    }
+  ]
+}

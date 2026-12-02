@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Tabletalk · Reservation desk</title
+  ><link rel="stylesheet" href="/assets/desk.css" />
+  <main>
+    <header>
+      <span class="brand">Tabletalk<span class="dot">.</span></span
+      ><span id="network" role="status">Connecting</span>
+    </header>
+    <section class="hero">
+      <div>
+        <p class="label">Vietnamese reservation desk</p>
+        <h1>A table for<br /><i>the evening.</i></h1>
+        <p class="intro">
+          Speak Vietnamese to reserve a table. Interrupt the host to change the
+          time or party size.
+        </p>
+        <button id="mic" disabled>Enable microphone</button
+        ><button class="quiet" id="interrupt" disabled>Interrupt</button>
+        <p id="status" role="status"></p>
+      </div>
+      <aside>
+        <p class="label">Your reservation</p>
+        <dl>
+          <dt>Date</dt>
+          <dd id="day">—</dd>
+          <dt>Time</dt>
+          <dd id="hour">—</dd>
+          <dt>Guests</dt>
+          <dd id="size">—</dd>
+        </dl>
+        <div id="reference">Awaiting confirmation</div>
+      </aside>
+    </section>
+    <section class="conversation">
+      <h2>Conversation</h2>
+      <ol id="log" aria-live="polite"></ol>
+      <p id="partial"></p>
+      <form>
+        <label for="message">Type a request in Vietnamese</label>
+        <div class="entry">
+          <input
+            maxlength="320"
+            id="message"
+            value="Đặt bàn ngày mai lúc 19 giờ cho 4 người"
+          /><button id="send" disabled>Send</button>
+        </div>
+      </form>
+      <p class="timing" id="timing"></p>
+    </section>
+  </main>
+  <script type="module" src="/assets/desk.js"></script>
+</html>

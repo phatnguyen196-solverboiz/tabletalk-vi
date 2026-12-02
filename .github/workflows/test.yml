@@ -1,0 +1,25 @@
+name: Verify Vietnamese voice desk
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: python models.py
+      - run: python measure.py --json /tmp/measurements.json
+      - name: Verify browser audio interruption and booking confirmation
+        run: |
+          npm install --prefix /tmp/desk-tools --no-audit --no-fund playwright-core@1.65.1
+          python server.py > /tmp/tabletalk.log 2>&1 &
+          desk_pid=$!
+          trap 'kill "$desk_pid"' EXIT
+          curl -fsS --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:8765/ -o /dev/null
+          NODE_PATH=/tmp/desk-tools/node_modules CHROME_PATH="$(command -v google-chrome)" node browser.cjs
