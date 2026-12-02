@@ -1,0 +1,59 @@
+{
+  "method": "Recorded synthetic Vietnamese guest WAVs, 16 kHz, replayed at wall-clock speed over a loopback WebSocket. Time starts at the last input speech sample and ends at first reply PCM received. Speaker output is excluded.",
+  "turns": [
+    {
+      "file": "request.wav",
+      "intended": "hôm nay lúc bảy giờ tối cho bốn người",
+      "recognized": "hôm nay lúc bảy giờ tối cho bốn người",
+      "slots": {
+        "day": "2026-12-02",
+        "hour": 19,
+        "size": 4
+      },
+      "reply": "Bàn 4 người, lúc 19 giờ ngày 2 tháng 12. Bạn xác nhận nhé?",
+      "confirmed": false,
+      "last_input_to_first_audio_ms": 1348,
+      "saved": []
+    },
+    {
+      "file": "correction.wav",
+      "intended": "đổi sang tám giờ tối",
+      "recognized": "đổi sang tám giờ tối",
+      "slots": {
+        "day": "2026-12-02",
+        "hour": 20,
+        "size": 4
+      },
+      "reply": "Bàn 4 người, lúc 20 giờ ngày 2 tháng 12. Bạn xác nhận nhé?",
+      "confirmed": false,
+      "last_input_to_first_audio_ms": 1150,
+      "saved": []
+    },
+    {
+      "file": "confirmation.wav",
+      "intended": "xác nhận",
+      "recognized": "xác nhận",
+      "slots": {
+        "day": "2026-12-02",
+        "hour": 20,
+        "size": 4
+      },
+      "reply": "Đã giữ bàn cho bạn. Cảm ơn bạn!",
+      "confirmed": true,
+      "last_input_to_first_audio_ms": 1081,
+      "saved": [
+        [
+          20,
+          4
+        ]
+      ]
+    }
+  ],
+  "persisted_hour_and_party": [
+    [
+      20,
+      4
+    ]
+  ],
+  "correct_booking": true
+}

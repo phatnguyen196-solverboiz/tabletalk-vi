@@ -105,7 +105,10 @@ class Dialogue:
                 if chosen < today:
                     return "Bạn chọn ngày từ hôm nay trở đi nhé."
                 changes["day"] = day[1]
-        hour = re.search(r"\b(\d{1,2})\s*(?:gio|h\b|:(\d\d))", line)
+        hours = list(re.finditer(r"\b(\d{1,2})\s*(?:gio\b|h\b|:(\d\d)\b)", line))
+        if len(hours) > 1:
+            return "Bạn chọn một giờ duy nhất để đặt bàn nhé."
+        hour = hours[0] if hours else None
         if hour:
             h = int(hour[1])
             if re.search(r"\b(toi|chieu)\b", line[hour.end() :]) and h < 12:
@@ -134,7 +137,7 @@ class Dialogue:
         ]:
             if key not in self.slots:
                 return question
-        if not changes and not self.pending:
+        if not changes:
             return "Bạn muốn đổi ngày, giờ hay số khách?"
         self.pending = True
         d = date.fromisoformat(self.slots["day"])

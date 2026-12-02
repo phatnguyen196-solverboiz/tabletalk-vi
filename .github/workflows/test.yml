@@ -15,6 +15,15 @@ jobs:
       - run: python -m unittest -v
       - run: python models.py
       - run: python measure.py --json /tmp/measurements.json
+      - name: Replay speech through Vosk, the WebSocket, Piper and SQLite
+        run: python replay_call.py --json /tmp/call-results.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-measurements
+          path: |
+            /tmp/measurements.json
+            /tmp/call-results.json
       - name: Verify browser audio interruption and booking confirmation
         run: |
           npm install --prefix /tmp/desk-tools --no-audit --no-fund playwright-core@1.65.1
